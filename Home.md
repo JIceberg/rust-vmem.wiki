@@ -85,4 +85,4 @@ This simulated virtual memory has the following features:
 
 All of these features are handled by the simulated processes to enable page faults.
 This avoids needing a trapframe implementation. You can read more about these
-features in the [docs](docs/processes.md).
+features in the [processes](Processes) page.
