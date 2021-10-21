@@ -1,5 +1,3 @@
-# Paging
-
 The paging scheme for this 32-bit simulated virtual memory system is a two-level paging mechanism
 where processes have their own directory and tables but they all share (for the most part) the same
 physical pages until a write occurs.
