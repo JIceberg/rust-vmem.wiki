@@ -127,7 +127,7 @@ Value of x after write for pid 2: 6
 
 Each process generates a page fault (PGZERO) on the initial write. 
 That's because they are all initially referencing the zero page for `x`, which is read-only.
-You can learn more about how the zero page is handled exactly in the [paging](paging) reference.
+You can learn more about how the zero page is handled exactly in the [paging](Paging) reference.
 
 It's important to note that each process is looking solely at its own state.
 PID 0 and 2 are looking at _different_ values for `x` despite it being the same virtual address!
@@ -145,7 +145,7 @@ looked up with respect to the current process's context, when we reach the page 
 the final translation is different. The physical address is formed by taking the PPN
 from the PTE as the upper 20 bits and the offset from the virtual address as the lower 12.
 If the PPN is different, then it will refer to a different page number. A more detailed explanation
-as to how all these mappings work can be found in the [paging](paging) reference.
+as to how all these mappings work can be found in the [paging](Paging) reference.
 
 If the user so wished it, they could create their own process scheduler just by using this basic
 simulation.
