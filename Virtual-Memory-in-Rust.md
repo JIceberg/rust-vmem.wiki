@@ -1,5 +1,3 @@
-# Virtual Memory in Rust
-
 A virtual memory implementation in Rust, complete with paging and memory allocation techniques.
 
 ## Background
