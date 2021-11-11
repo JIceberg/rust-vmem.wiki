@@ -81,7 +81,6 @@ This simulated virtual memory has the following features:
 * Copy-on-write
 * Zero-initialized data
 * Lazy page allocation
-* Page swapping
 
 All of these features are handled by the simulated processes to enable page faults.
 This avoids needing a trapframe implementation. You can read more about these

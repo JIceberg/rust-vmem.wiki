@@ -1,3 +1,5 @@
+# Processes
+
 The processes in this simulated virtual memory scheme handle all the main virtual memory
 features and implementations for the simulation.
 
@@ -48,20 +50,6 @@ When a process attempts to write to a virtual address that is mapped to the zero
 a new page and remaps the virtual address to the new physical page. This saves on costly
 allocations to where we only allocate pages for a process when they begin using them.
 
-### Page Swapping
-There is a maximum amount of RAM that this simulation allocates for physical pages.
-When we run out of physical memory for the pages, some pages will be evicted such that
-their contents get written to a swap disk and then the page is freed. Once it is freed, it gets
-put back into the free list for whatever process is running to make use of.
-
-This needs to consider pages that have been written to. The dirty flag on a page table entry
-tells the eviction program that the page needs to be written to the disk, as since it was last there
-it was modified. In the case that the dirty bit is clear, the page replacement algorithm will
-simply evict the page as its contents are already in the disk.
-
-Pages with the protected flag enabled cannot be evicted. This includes page directories, page tables,
-and the universal zero page.
-
 ## Context
 
 Each process has a _context_ that models its current state. From a user perspective, the program
@@ -70,7 +58,7 @@ Below is an example of quick swapping between processes at the user's whim to wr
 value,
 
 ```rust
-let mut sim = Simulator::begin();
+let mut sim = Simulator::begin(true);
 
 let mut x = ValueType::Zero;
 let ptr_x = Pointer::new(&mut x);
@@ -127,7 +115,7 @@ Value of x after write for pid 2: 6
 
 Each process generates a page fault (PGZERO) on the initial write. 
 That's because they are all initially referencing the zero page for `x`, which is read-only.
-You can learn more about how the zero page is handled exactly in the [paging](Paging) reference.
+You can learn more about how the zero page is handled exactly in the [paging](paging) reference.
 
 It's important to note that each process is looking solely at its own state.
 PID 0 and 2 are looking at _different_ values for `x` despite it being the same virtual address!
@@ -145,7 +133,7 @@ looked up with respect to the current process's context, when we reach the page 
 the final translation is different. The physical address is formed by taking the PPN
 from the PTE as the upper 20 bits and the offset from the virtual address as the lower 12.
 If the PPN is different, then it will refer to a different page number. A more detailed explanation
-as to how all these mappings work can be found in the [paging](Paging) reference.
+as to how all these mappings work can be found in the [paging](paging) reference.
 
 If the user so wished it, they could create their own process scheduler just by using this basic
 simulation.
